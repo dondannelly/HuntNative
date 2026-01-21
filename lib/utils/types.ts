@@ -59,6 +59,58 @@ export interface Resort {
     center?: [number, number]
     zoom?: number
     customTiles?: string
+    terrain?: {
+      meshType?: 'none' | 'delaunay' | 'heightmap' | 'pointcloud' | 'tiles'
+      heightmapUrl?: string
+      heightmapMetadata?: {
+        minElevation: number
+        maxElevation: number
+        centerLat: number
+        centerLng: number
+        widthMeters: number
+        heightMeters: number
+        resolution: number
+        elevationScaleOverride?: number
+      }
+      pointCloud?: {
+        points: Array<[number, number, number]> // [lng, lat, elevation]
+        density: number
+        bounds: {
+          minLat: number
+          maxLat: number
+          minLng: number
+          maxLng: number
+        }
+        pointCount: number
+        minElevation: number
+        maxElevation: number
+        generatedAt: string
+      }
+      pointDensity?: number
+      pointSize?: number
+      pointColor?: string
+      colorByElevation?: boolean
+      segments?: number
+      opacity?: number
+      color?: string
+      wireframe?: boolean
+      thickness?: number
+      extendEdges?: number
+      tiles?: {
+        provider?: 'aws' | 'mapbox' | 'maptiler' | 'opentopography' | 'custom'
+        zoom?: number
+        cacheTiles?: boolean
+        loadRadius?: number
+        segments?: number
+        mapboxToken?: string
+        maptilerToken?: string
+        customTileUrl?: string
+        customDecodeFn?: string
+        // OpenTopography-specific
+        opentopographyDataset?: string // Dataset identifier (e.g., 'SRTMGL1', 'ASTER', etc.)
+        opentopographyTileUrl?: string // Custom tile URL template
+      }
+    }
   } | null
   created_at: string
 }
@@ -149,13 +201,12 @@ export interface RunCompletion {
   top_speed_kmh?: number | null
   avg_speed_kmh?: number | null
   gps_track?: GeoJSONLineString | null
-  detection_method: 'gps_proximity' | 'manual' | 'qr_scan' | 'retroactive_detection'
+  detection_method: 'gps_proximity' | 'manual' | 'qr_scan'
   // Descent session fields
   descent_session_id?: string | null
   segment_type?: 'on_trail' | 'off_trail'
   sequence_order?: number | null
   associated_run_id?: string | null
-  completion_percentage?: number | null // Percentage of run completed (0-100)
   // Joined data
   ski_feature?: SkiFeature
 }

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>3D Map</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      width: 100%;
+      height: 100%;
+      background: #f8f4f0;
+    }
+    #map-container {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="map-container"></div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/procedural-gl@latest/dist/procedural-gl.js"></script>
+  <script>
+    // Global variables
+    let proceduralMap = null;
+    let isInitialized = false;
+    let pendingCommands = [];
+    
+    // Bridge communication handler
+    window.ReactNativeWebView = {
+      postMessage: function(message) {
+        if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) {
+          window.ReactNativeWebView.postMessage(JSON.stringify(message));
+        }
+      }
+    };
+    
+    // Initialize Procedural GL JS
+    function initializeMap(config) {
+      if (isInitialized) {
+        console.warn('Map already initialized');
+        return;
+      }
+      
+      try {
+        const container = document.getElementById('map-container');
+        
+        const datasource = {
+          provider: 'maptiler',
+          apiKey: config.maptilerApiKey || ''
+        };
+        
+        // Initialize Procedural GL JS
+        Procedural.init({
+          container,
+          datasource,
+          onLocationLoaded: () => {
+            console.log('Location loaded');
+            sendMessage({ type: 'mapReady' });
+          },
+          onError: (error) => {
+            console.error('Map error:', error);
+            sendMessage({ type: 'error', error: String(error) });
+          }
+        });
+        
+        // Enable rotation control
+        Procedural.setRotationControlVisible(true);
+        
+        // Set initial camera pitch for 3D terrain viewing
+        if (config.initialPitch !== undefined) {
+          Procedural.setCameraPitch(config.initialPitch);
+        }
+        
+        // Store reference
+        proceduralMap = Procedural;
+        isInitialized = true;
+        
+        // Execute pending commands
+        pendingCommands.forEach(cmd => executeCommand(cmd));
+        pendingCommands = [];
+        
+        sendMessage({ type: 'mapInitialized' });
+      } catch (error) {
+        console.error('Failed to initialize map:', error);
+        sendMessage({ type: 'error', error: String(error) });
+      }
+    }
+    
+    // Execute command from React Native
+    function executeCommand(command) {
+      if (!isInitialized) {
+        pendingCommands.push(command);
+        return;
+      }
+      
+      try {
+        switch (command.action) {
+          case 'initialize':
+            initializeMap(command.config || {});
+            break;
+            
+          case 'displayLocation':
+            if (command.location) {
+              Procedural.displayLocation({
+                latitude: command.location.latitude || command.location[1],
+                longitude: command.location.longitude || command.location[0]
+              });
+            }
+            break;
+            
+          case 'setCamera':
+            if (command.pitch !== undefined) {
+              Procedural.setCameraPitch(command.pitch);
+            }
+            if (command.bearing !== undefined) {
+              Procedural.setCameraBearing(command.bearing);
+            }
+            if (command.zoom !== undefined) {
+              Procedural.setCameraZoom(command.zoom);
+            }
+            break;
+            
+          case 'addOverlay':
+            if (command.geojson) {
+              // Add GeoJSON overlay
+              Procedural.addOverlay({
+                type: 'geojson',
+                data: command.geojson,
+                style: command.style || {}
+              });
+            }
+            break;
+            
+          case 'clearOverlays':
+            // Clear all overlays
+            Procedural.clearOverlays();
+            break;
+            
+          case 'removeOverlay':
+            if (command.id) {
+              Procedural.removeOverlay(command.id);
+            }
+            break;
+            
+          default:
+            console.warn('Unknown command:', command.action);
+        }
+      } catch (error) {
+        console.error('Error executing command:', error);
+        sendMessage({ type: 'error', error: String(error) });
+      }
+    }
+    
+    // Send message to React Native
+    function sendMessage(message) {
+      if (window.ReactNativeWebView) {
+        window.ReactNativeWebView.postMessage(JSON.stringify(message));
+      }
+    }
+    
+    // Listen for commands from React Native
+    window.addEventListener('message', function(event) {
+      try {
+        const command = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+        executeCommand(command);
+      } catch (error) {
+        console.error('Error parsing command:', error);
+      }
+    });
+    
+    // Handle errors
+    window.addEventListener('error', function(event) {
+      console.error('Window error:', event.error);
+      sendMessage({ type: 'error', error: String(event.error) });
+    });
+    
+    // Notify React Native that HTML is loaded
+    sendMessage({ type: 'htmlLoaded' });
+  </script>
+</body>
+</html>

@@ -34,30 +34,6 @@ const runtimeCaching = [
     },
   },
   {
-    // Cache map tiles (Leaflet/ESRI tiles)
-    urlPattern: /^https:\/\/(services\.arcgisonline\.com|tiles\.stadiamaps\.com|.*\.tile\.openstreetmap\.org)/i,
-    handler: 'CacheFirst',
-    options: {
-      cacheName: 'map-tiles',
-      expiration: {
-        maxEntries: 500,
-        maxAgeSeconds: 60 * 60 * 24 * 7, // 7 days
-      },
-    },
-  },
-  {
-    // Cache GeoJSON files
-    urlPattern: /.*\.geojson$/i,
-    handler: 'CacheFirst',
-    options: {
-      cacheName: 'geojson',
-      expiration: {
-        maxEntries: 50,
-        maxAgeSeconds: 60 * 60 * 24 * 7, // 7 days
-      },
-    },
-  },
-  {
     // Network first for API calls (Supabase)
     urlPattern: /^https:\/\/.*\.supabase\.co\/.*/i,
     handler: 'NetworkFirst',

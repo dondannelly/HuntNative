@@ -10,3 +10,6 @@ CREATE INDEX IF NOT EXISTS idx_run_completions_completion_percentage ON run_comp
 
 
 
+
+
+

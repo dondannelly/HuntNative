@@ -26,7 +26,7 @@ export default function LoginPage() {
 
   const getRedirectPath = () => {
     if (resortSlug) {
-      return `/${resortSlug}/game/map`
+      return `/${resortSlug}/admin`
     }
     return '/'
   }

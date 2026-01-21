@@ -123,12 +123,6 @@ export default async function AdminSignsPage({
                     >
                       Edit
                     </Link>
-                    <Link
-                      href={`/${resolvedParams['resort-slug']}/game/sign/${sign.id}`}
-                      className="text-gray-600 hover:text-gray-900"
-                    >
-                      View
-                    </Link>
                   </td>
                 </tr>
               ))

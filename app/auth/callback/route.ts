@@ -68,10 +68,10 @@ export async function GET(request: Request) {
   const state = requestUrl.searchParams.get('state')
   const resortSlug = extractResortSlug(referer, state)
 
-  // Redirect to resort game map if we have a valid slug, otherwise root
+  // Redirect to resort admin if we have a valid slug, otherwise root
   if (resortSlug) {
     // Build safe redirect URL - slug is already validated
-    return NextResponse.redirect(new URL(`/${resortSlug}/game/map`, origin))
+    return NextResponse.redirect(new URL(`/${resortSlug}/admin`, origin))
   }
 
   // Fallback: redirect to root (user can select resort)

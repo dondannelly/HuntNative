@@ -46,7 +46,7 @@ export default function ResortLoginPage({
 
       if (error) throw error
 
-      router.push(`/${resortSlug}/game/map`)
+      router.push(`/${resortSlug}/admin`)
       router.refresh()
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'An error occurred'

@@ -47,12 +47,11 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  // Allow public access to resort game pages (they can view but need auth to play)
+  // Allow public access to login and auth routes
   const pathname = request.nextUrl.pathname
   const isPublicRoute = 
     pathname.startsWith('/login') ||
     pathname.startsWith('/auth') ||
-    pathname.match(/^\/[^/]+\/game/) ||
     pathname.match(/^\/[^/]+\/login/)
 
   // Only redirect to login for protected routes (admin, etc.)

@@ -24,7 +24,7 @@ export default async function Home() {
       {/* Header */}
       <div className="text-center py-12 px-4">
         <h1 className="text-5xl font-bold mb-4 text-white">The Hunt</h1>
-        <p className="text-xl text-gray-300">Ski Resort Scavenger Hunt App</p>
+        <p className="text-xl text-gray-300">Multi-Resort Platform</p>
       </div>
 
       {/* Content */}
@@ -39,7 +39,7 @@ export default async function Home() {
                   {userResorts.map((userResort) => (
                     <Link
                       key={userResort.resort.id}
-                      href={`/${userResort.resort.slug}/game/map`}
+                      href={`/${userResort.resort.slug}/admin`}
                       className="block bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg p-4 transition-colors shadow-lg"
                     >
                       <div className="flex items-center justify-between">
@@ -83,7 +83,7 @@ export default async function Home() {
                     return (
                       <Link
                         key={resort.id}
-                        href={`/${resort.slug}/game/map`}
+                        href={`/${resort.slug}/admin`}
                         className="block bg-gray-700 hover:bg-gray-600 text-white rounded-lg p-4 transition-colors shadow-lg"
                       >
                         <div className="flex items-center justify-between">

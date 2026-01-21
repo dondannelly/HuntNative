@@ -147,13 +147,6 @@ export default async function AdminDashboard({
               <div className="text-2xl mb-2">⚙️</div>
               <div className="font-semibold">Customize Theme</div>
             </Link>
-            <Link
-              href={`/${resolvedParams['resort-slug']}/game`}
-              className="block p-4 border-2 border-dashed border-gray-300 rounded-lg text-center hover:border-indigo-500 hover:bg-indigo-50 transition"
-            >
-              <div className="text-2xl mb-2">👁️</div>
-              <div className="font-semibold">Preview Game</div>
-            </Link>
           </div>
         </div>
       </div>

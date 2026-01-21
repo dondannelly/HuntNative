@@ -33,7 +33,7 @@ export default async function AdminLayout({
 
   // Only allow admins to access admin panel
   if (!userIsAdmin && !userIsResortAdmin) {
-    redirect(`/${resolvedParams['resort-slug']}/game/map`)
+    redirect(`/${resolvedParams['resort-slug']}/login`)
   }
 
   return (
@@ -67,12 +67,6 @@ export default async function AdminLayout({
                   Super Admin
                 </span>
               )}
-              <Link
-                href={`/${resolvedParams['resort-slug']}/game`}
-                className="text-sm text-gray-600 hover:text-gray-900"
-              >
-                View Game
-              </Link>
             </div>
           </div>
         </div>

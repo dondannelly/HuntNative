@@ -1,25 +1,23 @@
-# The Hunt - Ski Resort Scavenger Hunt App
+# The Hunt - Multi-Resort Platform
 
-A whitelabel scavenger hunt application for ski resorts built with Next.js 14 and Supabase.
+A whitelabel platform for ski resorts built with Next.js 16 and Supabase. This is a clean foundation ready for custom development.
 
 ## Features
 
-- 🔍 QR Code scanning for sign verification
-- 🗺️ Interactive map view with sign locations
 - 🎨 Whitelabel theming per resort
 - 👥 Multi-tenant architecture
 - 📱 Progressive Web App (PWA) support
 - 🔐 Supabase authentication
 - 🛡️ Row Level Security (RLS) for data isolation
 - ⚙️ Admin panel for resort management
+- 🗺️ Mapbox and MapTiler integration ready for future map features
 
 ## Tech Stack
 
-- **Frontend:** Next.js 14 (App Router), React, TypeScript
+- **Frontend:** Next.js 16 (App Router), React, TypeScript
 - **Backend:** Supabase (PostgreSQL, Auth, Storage)
 - **Styling:** TailwindCSS
-- **Maps:** Leaflet with OpenStreetMap (free, no API key required)
-- **QR Scanning:** @zxing/library
+- **Maps:** Mapbox and MapTiler API keys configured (ready for future use)
 - **PWA:** next-pwa
 
 ## Getting Started
@@ -44,8 +42,13 @@ Create a `.env.local` file with:
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key  # For admin scripts only
-# No map API key needed - uses free OpenStreetMap tiles
+
+# Optional: Map services (for future map features)
+NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN=your_mapbox_token
+NEXT_PUBLIC_MAPTILER_API_KEY=your_maptiler_key
 ```
+
+See [ENV_SETUP.md](./ENV_SETUP.md) for detailed setup instructions.
 
 4. Set up Supabase database:
    - Run the migrations in `supabase/migrations/` on your Supabase project
@@ -64,12 +67,10 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ```
 ├── app/                    # Next.js App Router pages
 │   ├── [resort-slug]/     # Dynamic resort routes
-│   │   ├── game/          # User-facing game pages
 │   │   └── admin/         # Admin panel
 │   ├── login/             # Authentication
 │   └── layout.tsx         # Root layout
 ├── components/            # React components
-│   ├── game/             # Game-specific components
 │   └── admin/            # Admin components
 ├── lib/                   # Utility libraries
 │   ├── supabase/         # Supabase client setup
@@ -84,12 +85,11 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 The application uses the following main tables:
 - `resorts` - Resort information and theme config
-- `signs` - Scavenger hunt signs
-- `user_discoveries` - User sign discoveries
 - `user_metadata` - Extended user information
-- `prizes` - Prizes/rewards configuration
+- `resort_admins` - Resort admin assignments
+- `user_resorts` - User-resort associations
 
-See `supabase/migrations/` for the complete schema.
+See `supabase/migrations/` for the complete schema. The database structure is ready for custom development.
 
 ## Adding New Resorts
 

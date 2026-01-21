@@ -24,12 +24,25 @@ cp .env.example .env.local
 3. Copy your default public token → `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN`
    - The free tier includes 50,000 map loads per month
 
+## Getting Your MapTiler API Key (Optional)
+
+For terrain tiles using MapTiler:
+
+1. Create a free account at: https://cloud.maptiler.com/
+2. Go to **Account** → **Keys**
+3. Copy your API key → `NEXT_PUBLIC_MAPTILER_API_KEY`
+   - Free tier includes 100,000 tile requests/month
+   - Same Terrain-RGB format as Mapbox (high quality)
+
 ## Example .env.local
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://abcdefghijklmnop.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFiY2RlZmdoaWprbG1ub3AiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTYzMDAwMDAwMCwiZXhwIjoxOTQ1NTc2MDAwfQ.example
 NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN=pk.eyJ1IjoieW91cnVzZXJuYW1lIiwiYSI6ImNrcGV4YW1wbDAwMGIyd3BiaXh4ZnM1d3cifQ.example
+
+# Optional: MapTiler API Key (for terrain tiles)
+NEXT_PUBLIC_MAPTILER_API_KEY=your_maptiler_api_key_here
 ```
 
 ## Important Notes
